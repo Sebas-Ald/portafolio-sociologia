@@ -1,0 +1,256 @@
+/*======================================================
+=            TUTORÍAS ACADÉMICAS
+======================================================*/
+.tutorias-slider{
+margin-top:50px;
+}
+.slider-header{
+text-align:center;
+max-width:700px;
+margin:0 auto 40px;
+}
+.slider-wrapper{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:20px;
+}
+.slider-track{
+position:relative;
+width:min(100%,430px);
+aspect-ratio:9 / 16;
+margin:auto;
+overflow:hidden;
+border-radius:28px;
+box-shadow:0 25px 60px rgba(0,0,0,.15);
+}
+.slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transform:scale(.95);
+    transition:opacity .6s ease, transform .6s ease;
+    pointer-events:none;
+}
+.slide.active{
+    opacity:1;
+    transform:scale(1);
+    pointer-events:auto;
+}
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.slide-overlay{
+position:absolute;
+left:0;
+right:0;
+bottom:0;
+padding:40px;
+background:
+linear-gradient(
+to top,
+rgba(0,0,0,.75),
+transparent
+);
+color:white;
+}
+.slide-overlay span{
+font-size:.9rem;
+letter-spacing:2px;
+text-transform:uppercase;
+opacity:.85;
+}
+.slide-overlay h3{
+margin-top:10px;
+color:white;
+font-size:2rem;
+}
+.slider-btn{
+
+width:55px;
+height:55px;
+
+border-radius:50%;
+
+background:white;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.15);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+transition:.3s;
+
+}
+
+.slider-btn:hover{
+
+background:var(--color-red);
+
+color:white;
+
+transform:translateY(-3px);
+
+}
+
+.slider-dots{
+
+display:flex;
+justify-content:center;
+
+gap:12px;
+
+margin-top:25px;
+
+}
+
+.dot{
+
+width:12px;
+height:12px;
+
+border-radius:50%;
+
+background:#d7d7d7;
+
+transition:.3s;
+
+}
+
+.dot.active{
+
+width:35px;
+
+border-radius:20px;
+
+background:var(--color-red);
+
+}
+
+@media(max-width:768px){
+
+.slider-track{
+
+max-width:300px;
+
+height:520px;
+
+}
+
+.slide-overlay{
+
+padding:25px;
+
+}
+
+.slide-overlay h3{
+
+font-size:1.4rem;
+
+}
+
+.slider-btn{
+
+width:45px;
+height:45px;
+
+}
+
+}
+
+/*==========================
+=       LIGHTBOX
+==========================*/
+
+.lightbox{
+
+position:fixed;
+
+inset:0;
+
+background:rgba(0,0,0,.9);
+
+display:flex;
+
+align-items:center;
+justify-content:center;
+
+opacity:0;
+visibility:hidden;
+
+transition:.35s;
+
+z-index:9999;
+
+}
+
+.lightbox.active{
+
+opacity:1;
+
+visibility:visible;
+
+}
+
+.lightbox img{
+
+max-width:90%;
+
+max-height:90vh;
+
+border-radius:18px;
+
+box-shadow:0 20px 60px rgba(0,0,0,.4);
+
+animation:zoom .35s;
+
+}
+
+.lightbox-close{
+
+position:absolute;
+
+top:30px;
+right:40px;
+
+font-size:2rem;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.lightbox-close:hover{
+
+transform:rotate(90deg);
+
+color:#d62839;
+
+}
+
+@keyframes zoom{
+
+from{
+
+transform:scale(.85);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}

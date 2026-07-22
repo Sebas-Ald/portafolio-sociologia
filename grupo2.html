@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ========================= -->
+  <!-- METADATOS -->
+  <!-- ========================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Grupo 2 | Cátedra de Sociología - UCE</title>
+  <meta name="description" content="Portafolio digital del Grupo 2 de la Cátedra de Sociología.">
+
+  <!-- Tipografías (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=Lora:ital@1&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (iconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" type="image/png" href="enfermerialogo.png">
+
+  <!-- ========================= -->
+  <!-- HOJAS DE ESTILO -->
+  <!-- ========================= -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <!-- ========================= -->
+  <!-- LOADER INICIAL -->
+  <!-- ========================= -->
+  <div class="loader" id="loader">
+    <div class="loader__pulse">
+      <svg viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 L25,20 L32,5 L40,35 L48,20 L58,20 L65,10 L72,20 L100,20"></path>
+      </svg>
+    </div>
+    <span class="loader__text">Cargando portafolio...</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- ========================= -->
+    <!-- MENÚ LATERAL -->
+    <!-- ========================= -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar__close" id="sidebarClose" aria-label="Cerrar menú">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">
+          <img src="enfermerialogo.png" alt="Emblema institucional">
+        </div>
+        <div class="sidebar__brand-text">
+          <strong>Cátedra de Sociología</strong>
+          <span>Carrera de Enfermería</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Menú principal">
+        <ul>
+          <li><a class="sidebar__link" href="../index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a></li>
+          <li><a class="sidebar__link" href="../pages/portafolios.html"><i class="fa-solid fa-folder-open"></i><span>Portafolios Grupales</span></a></li>
+          <li><a class="sidebar__link" href="../pages/proyecto.html"><i class="fa-solid fa-book-open-reader"></i><span>Informe de diarios</span></a></li>
+          <li><a class="sidebar__link" href="../pages/diarios.html"><i class="fa-solid fa-pen-to-square"></i><span>Diarios de Clase</span></a></li>
+          <li><a class="sidebar__link" href="../pages/pae.html"><i class="fa-solid fa-file-waveform"></i><span>PAE</span></a></li>
+          <li><a class="sidebar__link" href="../pages/examen.html"><i class="fa-solid fa-graduation-cap"></i><span>Examen</span></a></li>
+          <li><a class="sidebar__link " href="clases.html"><i class="fa-solid fa-video"></i><span>Clases Grabadas</span></a></li>
+          <li><a class="sidebar__link" href="../pages/leccionarios.html"><i class="fa-solid fa-book"></i><span>Leccionarios</span></a></li>
+          <li><a class="sidebar__link" href="../pages/syllabus.html"><i class="fa-solid fa-file-signature"></i><span>Recepción del Syllabus</span></a></li>
+          <li><a class="sidebar__link" href="../pages/tutorias.html"><i class="fa-solid fa-people-arrows"></i><span>Tutorías</span></a></li>
+          <li><a class="sidebar__link" href="../pages/autoevaluaciones.html"><i class="fa-solid fa-star"></i><span>Autoevaluaciones</span></a></li>
+          <li><a class="sidebar__link" href="../pages/descargas.html"><i class="fa-solid fa-download"></i><span>Descargas</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__footer">
+        Universidad Central del Ecuador<br>
+        Facultad de Ciencias Médicas
+      </div>
+    </aside>
+
+    <!-- Fondo oscuro para menú móvil -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-content">
+    <!-- ========================= -->
+    <!-- BARRA SUPERIOR -->
+    <!-- ========================= -->
+    <header class="topbar">
+      <button class="topbar__menu-btn" id="menuOpenBtn" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="topbar__breadcrumbs">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+            <a href="../index.html">Inicio</a>
+            <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+            <a href="portafolios.html">Portafolios Grupales</a>
+            <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+            <span class="current">Grupo 2</span>
+        </nav>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar grupo, estudiante, documento..." aria-label="Buscar en el sitio">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+    </header>
+
+      <main id="main-content">
+      <div class="page-container">
+        <div class="page-title reveal">
+          <i class="fa-solid fa-folder"></i>
+          <div><h1>Portafolio &mdash; Grupo 2</h1></div>
+        </div>
+        <p class="page-subtitle reveal">
+          Explora las categorías del portafolio correspondientes a Grupo 2 de la Cátedra de Sociología.
+        </p>
+        <div class="search-results-info" id="searchResultsInfo"></div>
+
+        <div class="cards-grid searchable-container reveal-stagger" style="margin-top:var(--space-lg);">
+          <a class="card searchable-item" href="diarios.html#Grupo%202">
+            <div class="card__icon"><i class="fa-solid fa-pen-to-square"></i></div>
+            <h3>Diarios de Clase</h3>
+            <p>Reflexiones individuales de cada sesión de clase.</p>
+          </a>
+          <a class="card searchable-item" href="pae.html#grupo2">
+            <div class="card__icon"><i class="fa-solid fa-file-medical"></i></div>
+            <h3>PAE</h3>
+            <p>Procesos de Atención de Enfermería del grupo.</p>
+          </a>
+          <a class="card searchable-item" href="proyecto.html#Grupo%202">
+            <div class="card__icon"><i class="fa-solid fa-book-open-reader"></i></div>
+            <h3>Informe de diario</h3>
+            <p>Informe de diarios revisados por el jefe de grupo</p>
+          </a>
+          
+          <a class="card searchable-item" href="examen.html#Grupo%202">
+            <div class="card__icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3>Examen</h3>
+            <p>Examen final de cada estudiante del grupo.</p>
+          </a>
+          <a class="card searchable-item" href="tutorias.html#Grupo%202">
+            <div class="card__icon"><i class="fa-solid fa-people-arrows"></i></div>
+            <h3>Tutorías</h3>
+            <p>Registro de sesiones de acompañamiento académico.</p>
+          </a>
+          <a class="card searchable-item" href="autoevaluaciones.html#Grupo%202">
+            <div class="card__icon"><i class="fa-solid fa-star"></i></div>
+            <h3>Autoevaluaciones</h3>
+            <p>Reflexión personal sobre el desempeño del semestre.</p>
+          </a>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <i class="fa-solid fa-folder-open"></i>
+          <p>No se encontraron categorías que coincidan con tu búsqueda.</p>
+        </div>
+      </div>
+      </main>
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+
+        <div>
+          <div class="footer-brand">
+            <div class="sidebar__logo">
+              <img src="ucelogo.png" alt="Emblema institucional">
+            </div>
+            <strong>Universidad Central del Ecuador</strong>
+          </div>
+          <p>Facultad de Ciencias Médicas</p>
+          <p>Carrera de Enfermería</p>
+          <p>Cátedra de Sociología</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/fcmedicas_uce/" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@f.cienciasmedicas_uce3359" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Sitio web" title="Sitio web"><i class="fa-solid fa-globe"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Enlaces rápidos</h4>
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../pages/portafolios.html">Portafolios Grupales</a></li>
+            <li><a href="../pages/descargas.html">Descargas</a></li>
+            <li><a href="../pages/syllabus.html">Syllabus</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contacto académico</h4>
+          <ul>
+            <li><i class="fa-solid fa-user"></i> Docente: Jeaneth García</li>
+            <li><i class="fa-solid fa-location-dot"></i> Quito, Ecuador</li>
+            <li><i class="fa-solid fa-envelope"></i> sociologia.enfermeria@uce.edu.ec</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="site-footer__bottom">
+        &copy; <span id="currentYear"></span> Universidad Central del Ecuador · Facultad de Ciencias Médicas · Carrera de Enfermería · Todos los derechos reservados.
+      </div>
+    </footer>
+
+    <!-- Botón volver arriba -->
+    <button class="back-to-top" aria-label="Volver arriba">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- SCRIPTS -->
+  <!-- ========================= -->
+  <script src="../js/menu.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/script.js"></script>
+  <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
+</body>
+</html>

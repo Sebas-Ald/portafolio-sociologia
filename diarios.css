@@ -1,0 +1,402 @@
+
+
+/* ========================= */
+/* 1. INTRODUCCIÃ“N DE SECCIÃ“N  */
+/* ========================= */
+
+.diary-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  margin-top: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.diary-intro__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--color-red-soft);
+  color: var(--color-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.diary-intro p {
+  margin: 0;
+  color: var(--color-gray-600);
+  font-size: var(--fs-sm);
+  max-width: 780px;
+}
+
+.diary-intro strong { color: var(--color-ink); }
+
+/* ========================= */
+/* 2. NAVEGACIÃ“N RÃPIDA (CHIPS) */
+/* ========================= */
+
+.diary-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: var(--space-md) 0 var(--space-2xl);
+}
+
+.diary-jump__link {
+  --chip-accent: var(--color-red);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-gray-200);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-gray-800);
+  transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.diary-jump__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--chip-accent);
+  flex-shrink: 0;
+}
+
+.diary-jump__link:hover {
+  border-color: var(--chip-accent);
+  color: var(--chip-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ========================= */
+/* 3. MÃ“DULO DE GRUPO           */
+/* ========================= */
+
+.diary-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.diary-group {
+  scroll-margin-top: calc(var(--topbar-height) + 16px);
+  transition: opacity var(--transition-base), max-height var(--transition-base);
+}
+
+/* Oculto cuando la bÃºsqueda no arroja resultados dentro del grupo */
+.diary-group.is-empty-group { display: none; }
+
+.diary-group__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
+  border-bottom: 1.5px solid var(--color-gray-200);
+}
+
+.diary-group__header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1.5px;
+  width: 72px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--group-accent);
+}
+
+.diary-group__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.diary-group__badge {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background: var(--group-soft);
+  color: var(--group-accent);
+  border: 1px solid var(--group-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.diary-group__title h2 {
+  font-size: var(--fs-lg);
+  margin-bottom: 2px;
+}
+
+.diary-group__title p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--color-gray-600);
+}
+
+.diary-group__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--group-accent);
+  background: var(--group-soft);
+  border: 1px solid var(--group-accent);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* ========================= */
+/* GRID DE TARJETAS             */
+/* ========================= */
+
+.diary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+
+/* ========================= */
+/* 4. TARJETA DE ESTUDIANTE      */
+/* ========================= */
+
+.diary-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--color-gray-200);
+  border-top: 3px solid transparent;
+  box-shadow: var(--shadow-sm);
+  will-change: transform;
+  transition: box-shadow var(--transition-base), border-color var(--transition-base), border-top-color var(--transition-base);
+}
+
+.diary-card:hover {
+  border-color: var(--group-accent);
+  border-top-color: var(--group-accent);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Efecto "brillo" que recorre la tarjeta al pasar el cursor */
+.diary-card__shine {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.65) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.diary-card:hover .diary-card__shine { transform: translateX(120%); }
+
+.diary-card__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.diary-card__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--group-soft);
+  color: var(--group-accent);
+  border: 2px solid var(--color-white);
+  outline: 1.5px solid var(--group-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  transition: transform var(--transition-base);
+}
+
+.diary-card:hover .diary-card__avatar {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.diary-card__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diary-card__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.diary-card__doc,
+.diary-card__date {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--color-gray-600);
+  line-height: 1.4;
+}
+
+.diary-card__doc i,
+.diary-card__date i {
+  color: var(--group-accent);
+  margin-top: 3px;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+}
+
+.diary-card__footer {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding-top: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* ========================= */
+/* 5. ESTADOS (badge)           */
+/* ========================= */
+
+.diary-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.diary-card__status--ok {
+  background: #E9F7EF;
+  color: #1F8A4C;
+}
+
+.diary-card__status--pending {
+  background: #FBF1DF;
+  color: #B0730C;
+}
+
+/* ========================= */
+/* BOTÃ“N VER PDF (con ripple)   */
+/* ========================= */
+
+.diary-card__btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-pill);
+  background: var(--group-accent);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  box-shadow: 0 8px 18px -6px var(--group-accent);
+  transition: transform var(--transition-fast), filter var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.diary-card__btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+}
+
+.diary-card__btn--disabled {
+  background: var(--color-gray-200);
+  color: var(--color-gray-400);
+  box-shadow: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* CÃ­rculo de ripple generado dinÃ¡micamente por diarios.js */
+.diary-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  pointer-events: none;
+  animation: diary-ripple-anim 0.6s ease-out forwards;
+}
+
+@keyframes diary-ripple-anim {
+  to { transform: scale(2.8); opacity: 0; }
+}
+
+/* ========================= */
+/* 6. APARICIÃ“N AL HACER SCROLL */
+/* ========================= */
+
+.diary-card.diary-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.diary-card.diary-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diary-card.diary-reveal { opacity: 1; transform: none; transition: none; }
+  .diary-card__shine { display: none; }
+}
+
+/* ========================= */
+/* 7. RESPONSIVE                */
+/* ========================= */
+
+@media (max-width: 640px) {
+  .diary-intro { flex-direction: column; }
+  .diary-group__header { align-items: flex-start; }
+  .diary-grid { grid-template-columns: 1fr; }
+  .diary-card__footer { flex-direction: row; }
+}

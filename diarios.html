@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ========================= -->
+  <!-- METADATOS -->
+  <!-- ========================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diarios de Clase | Cátedra de Sociología - UCE</title>
+  <meta name="description" content="Diarios de clase de los estudiantes de la Cátedra de Sociología, organizados por grupo.">
+
+  <!-- Tipografías (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=Lora:ital@1&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (iconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" type="image/png" href="enfermerialogo.png">
+
+  <!-- ========================= -->
+  <!-- HOJAS DE ESTILO -->
+  <!-- ========================= -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="diarios.css">
+
+  <!-- Estilos EXCLUSIVOS de la sección Diarios de Clase -->
+  <link rel="stylesheet" href="../css/diarios.css">
+</head>
+<body>
+  <!-- ========================= -->
+  <!-- LOADER INICIAL -->
+  <!-- ========================= -->
+  <div class="loader" id="loader">
+    <div class="loader__pulse">
+      <svg viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 L25,20 L32,5 L40,35 L48,20 L58,20 L65,10 L72,20 L100,20"></path>
+      </svg>
+    </div>
+    <span class="loader__text">Cargando portafolio...</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- ========================= -->
+    <!-- MENÚ LATERAL -->
+    <!-- ========================= -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar__close" id="sidebarClose" aria-label="Cerrar menú">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">
+          <img src="enfermerialogo.png" alt="Emblema institucional">
+        </div>
+        <div class="sidebar__brand-text">
+          <strong>Cátedra de Sociología</strong>
+          <span>Carrera de Enfermería</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Menú principal">
+        <ul>
+          <li><a class="sidebar__link" href="../index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a></li>
+          <li><a class="sidebar__link" href="../pages/portafolios.html"><i class="fa-solid fa-folder-open"></i><span>Portafolios Grupales</span></a></li>
+          <li><a class="sidebar__link" href="../pages/proyecto.html"><i class="fa-solid fa-book-open-reader"></i><span>Informe de diarios</span></a></li>
+          <li><a class="sidebar__link is-active" href="../pages/diarios.html"><i class="fa-solid fa-pen-to-square"></i><span>Diarios de Clase</span></a></li>
+          <li><a class="sidebar__link" href="../pages/pae.html"><i class="fa-solid fa-file-waveform"></i><span>PAE</span></a></li>
+          <li><a class="sidebar__link" href="../pages/examen.html"><i class="fa-solid fa-graduation-cap"></i><span>Examen</span></a></li>
+          <li><a class="sidebar__link " href="clases.html"><i class="fa-solid fa-video"></i><span>Clases Grabadas</span></a></li>
+          <li><a class="sidebar__link" href="../pages/leccionarios.html"><i class="fa-solid fa-book"></i><span>Leccionarios</span></a></li>
+          <li><a class="sidebar__link" href="../pages/syllabus.html"><i class="fa-solid fa-file-signature"></i><span>Recepción del Syllabus</span></a></li>
+          <li><a class="sidebar__link" href="../pages/tutorias.html"><i class="fa-solid fa-people-arrows"></i><span>Tutorías</span></a></li>
+          <li><a class="sidebar__link" href="../pages/autoevaluaciones.html"><i class="fa-solid fa-star"></i><span>Autoevaluaciones</span></a></li>
+          <li><a class="sidebar__link" href="../pages/descargas.html"><i class="fa-solid fa-download"></i><span>Descargas</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__footer">
+        Universidad Central del Ecuador<br>
+        Facultad de Ciencias Médicas
+      </div>
+    </aside>
+
+    <!-- Fondo oscuro para menú móvil -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-content">
+    <!-- ========================= -->
+    <!-- BARRA SUPERIOR -->
+    <!-- ========================= -->
+    <header class="topbar">
+      <button class="topbar__menu-btn" id="menuOpenBtn" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="topbar__breadcrumbs">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+            <a href="../index.html">Inicio</a>
+            <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+            <span class="current">Diarios de Clase</span>
+        </nav>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar grupo, estudiante, documento..." aria-label="Buscar en el sitio">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+    </header>
+
+      <main id="main-content">
+      <div class="page-container">
+        <div class="page-title reveal">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <div>
+            <h1>Diarios de Clase</h1>
+          </div>
+        </div>
+        <p class="page-subtitle reveal">Registro reflexivo elaborado por cada estudiante después de cada sesión de clase.</p>
+        <div class="search-results-info" id="searchResultsInfo"></div>
+
+        <div class="diary-intro reveal">
+          <div class="diary-intro__icon"><i class="fa-solid fa-folder-tree"></i></div>
+          <p>
+            Cada diario es un <strong>documento personal de reflexión académica</strong>.
+            Están organizados por grupo de trabajo &mdash;<strong>Grupo 1, Grupo 2, Grupo 3 y Grupo 4</strong>&mdash;
+            para preservar el orden del paralelo y facilitar su revisión individual.
+          </p>
+        </div>
+
+        <nav class="diary-jump" aria-label="Ir directamente a un grupo">
+          <a class="diary-jump__link" href="#grupo-1" style="--chip-accent:#7A1F2B;"><span class="diary-jump__dot"></span>Grupo 1</a>
+          <a class="diary-jump__link" href="#grupo-2" style="--chip-accent:#48606F;"><span class="diary-jump__dot"></span>Grupo 2</a>
+          <a class="diary-jump__link" href="#grupo-3" style="--chip-accent:#4F7A5D;"><span class="diary-jump__dot"></span>Grupo 3</a>
+          <a class="diary-jump__link" href="#grupo-4" style="--chip-accent:#B8892B;"><span class="diary-jump__dot"></span>Grupo 4</a>
+        </nav>
+
+        <div class="diary-groups">
+        <section class="diary-group" id="grupo-1" style="--group-accent:#7A1F2B; --group-soft:#F7E9EA;" data-group-name="Grupo 1">
+          <header class="diary-group__header reveal">
+            <div class="diary-group__title">
+              <div class="diary-group__badge"><i class="fa-solid fa-feather-pointed"></i></div>
+              <div>
+                <h2>Grupo 1</h2>
+                <p>8 estudiantes &middot; Diarios de clase individuales</p>
+              </div>
+            </div>
+            <span class="diary-group__count"><i class="fa-solid fa-book-open"></i> 8 diarios</span>
+          </header>
+
+          <div class="diary-grid searchable-container">
+            <article class="diary-card searchable-item" data-index="0">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+  <!-- Grupo 1 -->
+
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">CRISLY MULLO</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.1</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1WfglOP1cN95i4mGzbGMbXshPkdYbZAt7/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="1">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">MELANY DIAZ </h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.2</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>  2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1NMeyNKfZ5J0VCQQ6inYEWsZ4V_ElunDg/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="2">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">KARLA ASCENCIO</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.3</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1ebmUB5cxuqFlaarZ_flDsDTMx6gx5g6t/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="3">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">ADRIANA CRUZ</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.4</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>  2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1TfB8gVRrhCDO10Km2Qdaiq6WNsJHZsMQ/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="4">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">ISMAEL PAVÓN </h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.5</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1_L75bZ9Pf0ifivcaUlM571FYsTprAVFi/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+
+
+
+<article class="diary-card searchable-item" data-index="1">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">ANTHONY ROBALINO </h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.6</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>  2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1is1Dp3pS8RoX-ArotN7n0cCyqbnDS-nj/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+
+
+            <article class="diary-card searchable-item" data-index="6">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">ANAHI SOLÓRZANO</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.7</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i> 2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1I316WdkdbyRa__dHHmVgPYsQX7SvBIBj/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="7">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">ALISSON QUERA</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.1</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i> 2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/10iKH_hXyBZEkfdDTAQs9RMfvROVItNU9/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="diary-group" id="grupo-2" style="--group-accent:#48606F; --group-soft:#EAF0F2;" data-group-name="Grupo 2">
+          <header class="diary-group__header reveal">
+            <div class="diary-group__title">
+              <div class="diary-group__badge"><i class="fa-solid fa-compass"></i></div>
+              <div>
+                <h2>Grupo 2</h2>
+                <p>8 estudiantes &middot; Diarios de clase individuales</p>
+              </div>
+            </div>
+            <span class="diary-group__count"><i class="fa-solid fa-book-open"></i> 8 diarios</span>
+          </header>
+
+          <div class="diary-grid searchable-container">
+            <article class="diary-card searchable-item" data-index="0">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">NIURKA FLORES </h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.1</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1y23EyQO1i1706eROsPoEW9z70se64h1V/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="1">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">CHILENO MAYERLI </h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.2</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i> 2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1xqB78LwGNdvzbjClwaBoG06xLqs_Ec3Y/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="2">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">LESLY MOYA</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.3</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i> 2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1dDCCU3UYFaR-CVXoZpXQpbZyq7OEBxAv/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="3">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">ANDREA AYMARA</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.4</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1ymVMLWQQ-RRA-JCYghu_-JVYegkunF5d/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="4">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">BELEN CULQUI</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.5</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1Pkyo4BEeYJj55m_0fN6wUzYieMun6Cqy/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+
+<article class="diary-card searchable-item" data-index="6">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">ESTEFANIA MANOTOA </h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.6</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1tYXYkuym70857F9z_fqklf4MpgIEdtwQ/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+
+            <article class="diary-card searchable-item" data-index="6">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">MAOLY USHCA</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.7</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i> 2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1nCsMOJDPLQ_522tVekjGrkducVKL9CsP/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="7">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">HEYDI QUINCHIGUANO</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.8</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/19L79odJxH2mN8J_m047U2RuvPAhcSLfn/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="diary-group" id="grupo-3" style="--group-accent:#4F7A5D; --group-soft:#EAF3EC;" data-group-name="Grupo 3">
+          <header class="diary-group__header reveal">
+            <div class="diary-group__title">
+              <div class="diary-group__badge"><i class="fa-solid fa-leaf"></i></div>
+              <div>
+                <h2>Grupo 3</h2>
+                <p>7 estudiantes &middot; Diarios de clase individuales</p>
+              </div>
+            </div>
+            <span class="diary-group__count"><i class="fa-solid fa-book-open"></i> 8 diarios</span>
+          </header>
+
+          <div class="diary-grid searchable-container">
+            <article class="diary-card searchable-item" data-index="0">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+
+
+                 <!-- Grupo 3 ---------->
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">AVEIGA MARIANGEL ·</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.1</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>  2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1jruUwgcKJFFDD-B7HHdIqOHIM-mte3BN/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="1">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">CUAYCAL KELLY</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.2</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1kOHk-5woRGN5wpswN71THFvYunQhD4p4/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="2">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">JOSELYN VEGA</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.3</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/14enYMl9GUyzxvyYA6LjajBMxkgIZcEfq/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="3">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">FLORES KARENS</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.4</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1bBof_k9vSd38KCs5n5SkSSkIw5xxQ20i/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="4">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">NOELIA CHAZI</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.5</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1D7bNgzW5fkyRYzyBd8PFQv1UjHR4NwtO/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            
+ <article class="diary-card searchable-item" data-index="6">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">MAITHE TIBAN</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.6</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1ag4k4dagC4wJVJg_eWaUPgtaAPQn_hfZ/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+
+            <article class="diary-card searchable-item" data-index="6">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">DARIKSON MALLA</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.7</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1IzKeFcV4aYJx-yuXHyz0zEgX4BokHEGm/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+           
+          </div>
+        </section>
+
+        <section class="diary-group" id="grupo-4" style="--group-accent:#B8892B; --group-soft:#FBF3E1;" data-group-name="Grupo 4">
+          <header class="diary-group__header reveal">
+            <div class="diary-group__title">
+              <div class="diary-group__badge"><i class="fa-solid fa-star"></i></div>
+              <div>
+                <h2>Grupo 4</h2>
+                <p>7 estudiantes &middot; Diarios de clase individuales</p>
+              </div>
+            </div>
+            <span class="diary-group__count"><i class="fa-solid fa-book-open"></i> 8 diarios</span>
+          </header>
+
+            <!-- Grupo 4 -->
+
+          <div class="diary-grid searchable-container">
+            <article class="diary-card searchable-item" data-index="0">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">ANNIA POLO</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.1</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1ojG5r4JZzq0MbvAoZiSMddWy1Bk2RTst/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="1">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">JENNIFER ALCIVAR</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.2</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i> 2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1_KnbVGJjR_I8W8Kk0FfBHkGMdJAaTwoB/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="2">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">PAULINA POVEDA </h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.3</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i> 2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1F4vKZ0PDIE4u_sBsuD0JwDu9fmzrUFET/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="3">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">EMILY VERA·</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.4</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1Aw2bRE9uzUEVlpvlrYLPmmpHhD7qVUoG/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="4">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">JOHAN RAMIREZ</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.5</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1S2m1RbWcCMzEi0rglDXMFaazPQcV8pEH/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+             <article class="diary-card searchable-item" data-index="4">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">PAUL ARMIJO </h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.6</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1LoHT80vvdNnVVuyK2JjdFiwXlvPMMG4c/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+            <article class="diary-card searchable-item" data-index="6">
+              <span class="diary-card__shine" aria-hidden="true"></span>
+              <div class="diary-card__top">
+                <div class="diary-card__avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="diary-card__status diary-card__status--ok"><i class="fa-solid fa-circle-check"></i> Entregado</span>
+              </div>
+              <div class="diary-card__body">
+                <h3 class="diary-card__name">ALAN QUILUMBA·</h3>
+                <p class="diary-card__doc"><i class="fa-solid fa-file-lines"></i> Diario N.7</p>
+                <p class="diary-card__date"><i class="fa-solid fa-calendar-days"></i>  2026</p>
+              </div>
+              <div class="diary-card__footer">
+                <a class="diary-card__btn" href="https://drive.google.com/file/d/1GbUhlvU7voywZ6hjN06jGR7AvxSFGULN/view" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Ver PDF</a>
+              </div>
+            </article>
+          </div>
+        </section>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <i class="fa-solid fa-folder-open"></i>
+          <p>No se encontraron diarios de clase que coincidan con tu búsqueda.</p>
+        </div>
+      </div>
+      </main>
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+
+        <div>
+          <div class="footer-brand">
+            <div class="sidebar__logo">
+              <img src="ucelogo.png" alt="Emblema institucional">
+            </div>
+            <strong>Universidad Central del Ecuador</strong>
+          </div>
+          <p>Facultad de Ciencias Médicas</p>
+          <p>Carrera de Enfermería</p>
+          <p>Cátedra de Sociología</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/fcmedicas_uce/" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@f.cienciasmedicas_uce3359" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Sitio web" title="Sitio web"><i class="fa-solid fa-globe"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Enlaces rápidos</h4>
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../pages/portafolios.html">Portafolios Grupales</a></li>
+            <li><a href="../pages/descargas.html">Descargas</a></li>
+            <li><a href="../pages/syllabus.html">Syllabus</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contacto académico</h4>
+          <ul>
+            <li><i class="fa-solid fa-user"></i> Docente: Jeaneth García</li>
+            <li><i class="fa-solid fa-location-dot"></i> Quito, Ecuador</li>
+            <li><i class="fa-solid fa-envelope"></i> sociologia.enfermeria@uce.edu.ec</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="site-footer__bottom">
+        &copy; <span id="currentYear"></span> Universidad Central del Ecuador · Facultad de Ciencias Médicas · Carrera de Enfermería · Todos los derechos reservados.
+      </div>
+    </footer>
+
+    <!-- Botón volver arriba -->
+    <button class="back-to-top" aria-label="Volver arriba">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- SCRIPTS -->
+  <!-- ========================= -->
+  <script src="../js/menu.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/script.js"></script>
+  <!-- Script EXCLUSIVO de la sección Diarios de Clase -->
+  <script src="diarios.js"></script>
+  <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
+</body>
+</html>

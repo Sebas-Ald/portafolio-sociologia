@@ -1,0 +1,377 @@
+/* =====================================================================
+   AUTOEVALUACIONES.CSS
+   Estilos EXCLUSIVOS de la secciÃ³n "Autoevaluaciones".
+   Sistema de acordeÃ³n tipo "panel acadÃ©mico / carpeta interactiva".
+   Se apoya en las variables globales (variables.css) para heredar la
+   identidad cromÃ¡tica del sitio (rojo institucional, tipografÃ­as,
+   espaciados), pero define su propia capa visual con prefijo
+   ".autoeval-" para no interferir con ninguna otra pÃ¡gina.
+
+   Ãndice:
+   1. IntroducciÃ³n de la secciÃ³n
+   2. Contenedor de grupos (acordeÃ³n)
+   3. Cabecera de cada grupo (botÃ³n interactivo / "carpeta")
+   4. Panel desplegable + lista de documentos
+   5. Estados de foco / accesibilidad
+   6. Animaciones de entrada y apertura
+   7. Responsive
+===================================================================== */
+
+/* ========================= */
+/* 1. INTRODUCCIÃ“N DE SECCIÃ“N  */
+/* ========================= */
+
+.autoeval-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  margin-top: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.autoeval-intro__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--color-red-soft);
+  color: var(--color-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.autoeval-intro p {
+  margin: 0;
+  color: var(--color-gray-600);
+  font-size: var(--fs-sm);
+  max-width: 780px;
+}
+
+.autoeval-intro strong { color: var(--color-ink); }
+
+/* ========================= */
+/* 2. CONTENEDOR DE GRUPOS      */
+/* ========================= */
+
+.autoeval-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+/* Cada grupo = un mÃ³dulo/"carpeta" independiente */
+.autoeval-group {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-gray-200);
+  border-left: 4px solid var(--g-accent);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-base);
+}
+
+.autoeval-group.is-open {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--g-accent);
+}
+
+/* ========================= */
+/* 3. CABECERA / "CARPETA"      */
+/* ========================= */
+
+.autoeval-group__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-body);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.autoeval-group__header:hover {
+  background: var(--g-soft);
+  transform: translateY(-1px);
+}
+
+.autoeval-group.is-open .autoeval-group__header {
+  background: var(--g-soft);
+}
+
+.autoeval-group__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.autoeval-group__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--g-soft);
+  color: var(--g-accent);
+  border: 1px solid var(--g-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  transition: transform var(--transition-base), background var(--transition-base);
+}
+
+.autoeval-group.is-open .autoeval-group__icon {
+  background: var(--g-accent);
+  color: var(--color-white);
+  transform: scale(1.04);
+}
+
+.autoeval-group__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.autoeval-group__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.autoeval-group__meta {
+  font-size: var(--fs-xs);
+  color: var(--color-gray-600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.autoeval-group__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.autoeval-group__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--g-accent);
+  background: var(--g-soft);
+  border: 1px solid var(--g-accent);
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.autoeval-group__chevron {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-gray-100);
+  color: var(--color-gray-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: transform var(--transition-base), background var(--transition-base), color var(--transition-base);
+}
+
+.autoeval-group.is-open .autoeval-group__chevron {
+  transform: rotate(180deg);
+  background: var(--g-accent);
+  color: var(--color-white);
+}
+
+/* ========================= */
+/* 4. PANEL + LISTA DE DOCUMENTOS */
+/* ========================= */
+
+.autoeval-group__panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-slow);
+}
+
+.autoeval-group__panel-inner {
+  padding: 0 var(--space-lg) var(--space-lg);
+  border-top: 1px solid var(--color-gray-200);
+  margin: 0 var(--space-lg);
+}
+
+.autoeval-doclist {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-sm);
+}
+
+.autoeval-doc {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.85rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border-bottom: 1px solid var(--color-gray-100);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease, background var(--transition-fast), padding-left var(--transition-fast);
+}
+
+.autoeval-group.is-open .autoeval-doc {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+.autoeval-doc:last-child { border-bottom: none; }
+
+.autoeval-doc:hover {
+  background: var(--g-soft);
+  padding-left: 1.1rem;
+}
+
+.autoeval-doc__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--color-gray-100);
+  color: var(--color-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.autoeval-doc:hover .autoeval-doc__icon {
+  background: var(--g-accent);
+  color: var(--color-white);
+  transform: rotate(-6deg);
+}
+
+.autoeval-doc__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.autoeval-doc__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.autoeval-doc__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--color-gray-600);
+}
+
+.autoeval-doc__date i { color: var(--g-accent); font-size: 0.75rem; }
+
+.autoeval-doc__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--g-accent);
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -6px var(--g-accent);
+  transition: transform var(--transition-fast), filter var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.autoeval-doc__btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.08);
+}
+
+/* ========================= */
+/* 5. FOCO / ACCESIBILIDAD      */
+/* ========================= */
+
+.autoeval-group__header:focus-visible {
+  outline: 3px solid var(--g-accent);
+  outline-offset: -3px;
+}
+
+/* MÃ³dulo oculto por el buscador (ningÃºn documento coincide) */
+.autoeval-group.is-empty-group { display: none; }
+
+/* ========================= */
+/* 6. ANIMACIÃ“N DE ENTRADA      */
+/* ========================= */
+
+.autoeval-group.autoeval-enter {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.autoeval-group.autoeval-enter.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .autoeval-group.autoeval-enter { opacity: 1; transform: none; transition: none; }
+  .autoeval-doc { transition-delay: 0ms !important; }
+}
+
+/* ========================= */
+/* 7. RESPONSIVE                */
+/* ========================= */
+
+@media (max-width: 640px) {
+  .autoeval-intro { flex-direction: column; }
+
+  .autoeval-group__header {
+    padding: var(--space-sm) var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .autoeval-group__meta { white-space: normal; }
+
+  .autoeval-group__panel-inner { margin: 0 var(--space-sm); padding: 0 var(--space-sm) var(--space-md); }
+
+  .autoeval-doc { flex-wrap: wrap; }
+  .autoeval-doc__btn { margin-left: calc(38px + var(--space-sm)); }
+
+  .autoeval-group__count span.autoeval-group__count-label { display: none; }
+}
+
+@media (max-width: 420px) {
+  .autoeval-group__meta { display: none; }
+}

@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ========================= -->
+  <!-- METADATOS -->
+  <!-- ========================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proceso de Atención de Enfermería (PAE) | Cátedra de Sociología - UCE</title>
+  <meta name="description" content="Documentos del Proceso de Atención de Enfermería elaborados por los estudiantes.">
+
+  <!-- Tipografías (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=Lora:ital@1&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (iconos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" type="image/png" href="enfermerialogo.png">
+
+  <!-- ========================= -->
+  <!-- HOJAS DE ESTILO -->
+  <!-- ========================= -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <!-- ========================= -->
+  <!-- LOADER INICIAL -->
+  <!-- ========================= -->
+  <div class="loader" id="loader">
+    <div class="loader__pulse">
+      <svg viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 L25,20 L32,5 L40,35 L48,20 L58,20 L65,10 L72,20 L100,20"></path>
+      </svg>
+    </div>
+    <span class="loader__text">Cargando portafolio...</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- ========================= -->
+    <!-- MENÚ LATERAL -->
+    <!-- ========================= -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar__close" id="sidebarClose" aria-label="Cerrar menú">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="sidebar__brand">
+        <div class="sidebar__logo">
+          <img src="enfermerialogo.png" alt="Emblema institucional">
+        </div>
+        <div class="sidebar__brand-text">
+          <strong>Cátedra de Sociología</strong>
+          <span>Carrera de Enfermería</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Menú principal">
+        <ul>
+          <li><a class="sidebar__link" href="../index.html"><i class="fa-solid fa-house"></i><span>Inicio</span></a></li>
+          <li><a class="sidebar__link" href="../pages/portafolios.html"><i class="fa-solid fa-folder-open"></i><span>Portafolios Grupales</span></a></li>
+          <li><a class="sidebar__link" href="../pages/proyecto.html"><i class="fa-solid fa-book-open-reader"></i><span>Informe de diarios</span></a></li>
+          <li><a class="sidebar__link" href="../pages/diarios.html"><i class="fa-solid fa-pen-to-square"></i><span>Diarios de Clase</span></a></li>
+          <li><a class="sidebar__link is-active" href="../pages/pae.html"><i class="fa-solid fa-file-waveform"></i><span>PAE</span></a></li>
+          <li><a class="sidebar__link" href="../pages/examen.html"><i class="fa-solid fa-graduation-cap"></i><span>Examen</span></a></li>
+          <li><a class="sidebar__link " href="clases.html"><i class="fa-solid fa-video"></i><span>Clases Grabadas</span></a></li>
+          <li><a class="sidebar__link" href="../pages/leccionarios.html"><i class="fa-solid fa-book"></i><span>Leccionarios</span></a></li>
+          <li><a class="sidebar__link" href="../pages/syllabus.html"><i class="fa-solid fa-file-signature"></i><span>Recepción del Syllabus</span></a></li>
+          <li><a class="sidebar__link" href="../pages/tutorias.html"><i class="fa-solid fa-people-arrows"></i><span>Tutorías</span></a></li>
+          <li><a class="sidebar__link" href="../pages/autoevaluaciones.html"><i class="fa-solid fa-star"></i><span>Autoevaluaciones</span></a></li>
+          <li><a class="sidebar__link" href="../pages/descargas.html"><i class="fa-solid fa-download"></i><span>Descargas</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar__footer">
+        Universidad Central del Ecuador<br>
+        Facultad de Ciencias Médicas
+      </div>
+    </aside>
+
+    <!-- Fondo oscuro para menú móvil -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-content">
+
+
+    <!-- ========================= -->
+    <!-- BARRA SUPERIOR -->
+    <!-- ========================= -->
+
+
+
+
+    <header class="topbar">
+      <button class="topbar__menu-btn" id="menuOpenBtn" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="topbar__breadcrumbs">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+            <a href="../index.html">Inicio</a>
+             <a href="../pages/portafolios.html">Portafolios Grupales</a>
+            <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+            <span class="current">PAE</span>
+        </nav>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar grupo, estudiante, documento..." aria-label="Buscar en el sitio">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+    </header>
+
+      <main id="main-content">
+      <div class="page-container">
+       <!--=========================================
+=            HERO DIARIOS
+==========================================-->
+
+<section class="journal-hero reveal">
+
+    <div class="journal-hero__content">
+
+        <span class="journal-tag">
+            <i class="fa-solid fa-book-open"></i>
+            Cátedra de Sociología
+        </span>
+
+        <h1>
+           PAE
+        </h1>
+        <p>
+            Registro académico de las reflexiones elaboradas por cada estudiante
+            durante el desarrollo de la asignatura.
+        </p>
+        <div class="journal-stats">
+            <div class="stat-box">
+                <i class="fa-solid fa-users"></i>
+                <div>
+                    <strong>4</strong>
+                    <span>Grupos</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-file-pdf"></i>
+                <div>
+                    <strong>20</strong>
+                    <span>Videos</span>
+                </div>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-user-graduate"></i>
+                <div>
+                    <strong>30</strong>
+                    <span>Estudiantes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="journal-hero__icon">
+        <div class="floating-circle circle1"></div>
+        <div class="floating-circle circle2"></div>
+        <div class="floating-circle circle3"></div>
+        <i class="fa-solid fa-book-open-reader"></i>
+    </div>
+</section>
+
+<div class="search-results-info" id="searchResultsInfo"></div>
+
+<!-- ========================= -->
+<!-- CONTENIDO PAE POR GRUPOS -->
+<!-- ========================= -->
+
+<div class="groups-container searchable-container">
+
+
+<!-- ========================= -->
+<!-- GRUPO 1 -->
+<!-- ========================= -->
+
+<section class="pae-group reveal" id="grupo1">
+<div class="group-header">
+    <div class="group-icon">
+        <i class="fa-solid fa-users"></i>
+    </div>
+    <div class="group-info">
+        <h2>Grupo 1</h2>
+        <p>Pae Sociologia</p>
+    </div>
+    <span class="group-count">
+        6 documentos
+    </span>
+    <button class="btn-toggle-pae">
+        Ver PAE
+        <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="carousel-buttons">
+    <button class="carousel-prev">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <button class="carousel-next">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+</div>
+    </button>
+</div>
+<div class="cards-grid pae-content">
+
+
+  <article class="doc-card searchable-item">
+
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 1
+</span>
+</div>
+<h3>
+La sociologia, redes de interdependencia
+</h3>
+<p class="doc-card__description">
+Comprende cómo las personas se relacionan, dependen unas de otras y construyen la sociedad a través de redes de interacción.
+</p>
+<div class="doc-card__meta">
+<span>
+
+</span>
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 1
+</span>
+</div>
+<div class="doc-card__actions">
+
+<a class="btn btn-red btn-sm"
+href="https://www.youtube.com/shorts/1cKjZPVfK5M"
+target="_blank">
+
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 2
+</span>
+</div>
+<h3>
+El amor y la sociología
+</h3>
+<p class="doc-card__description">
+Descubre cómo la sociología explica el amor, las relaciones de pareja y la influencia de la cultura y la sociedad en nuestros sentimientos.
+</p>
+<div class="doc-card__meta">
+<span>
+
+</span>
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 1
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://www.youtube.com/watch?v=odoHjRzJDGU"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 3
+</span>
+</div>
+<h3>
+ Positivismo y Darwinismo
+</h3>
+<p class="doc-card__description">
+Explora cómo el positivismo impulsó el conocimiento científico y cómo el darwinismo revolucionó la comprensión de la evolución de las especies.
+</p>
+<div class="doc-card__meta">
+<span>
+
+</span>
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 1
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://www.youtube.com/shorts/vtp6TwllcQ4"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 4
+</span>
+</div>
+<h3>
+Documental Sospechosos
+</h3>
+<p class="doc-card__description">
+Documental que reflexiona sobre la discriminación racial y los prejuicios en la ciudad de Quito.
+</p>
+<div class="doc-card__meta">
+<span>
+
+</span>
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 1
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://www.youtube.com/watch?v=yG6vEt3SHTU"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+
+<span class="doc-card__badge">
+PAE 5
+</span>
+</div>
+<h3>
+Pueblos en aislamiento voluntario
+</h3>
+<p class="doc-card__description">
+Aprende quiénes son estos pueblos indígenas, por qué eligen mantenerse aislados y la importancia de proteger sus derechos y su territorio.
+</p>
+<div class="doc-card__meta">
+<span>
+</span>
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 1
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://www.youtube.com/shorts/KBbqE122_xY"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 6
+</span>
+</div>
+<h3>
+Historia de los derechos humanos y Enfoque de los derechos y democracia participativa.
+</h3>
+<p class="doc-card__description">
+Descubre la evolución de los derechos humanos y promueve la participación ciudadana para garantizar el respeto de los derechos en una democracia participativa.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 1
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm" href="#">
+<i class="fa-solid fa-file-pdf"></i>
+Ver pdf
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+
+</div>
+</section>
+<!-- ========================= -->
+<!-- GRUPO 2 -->
+<!-- ========================= -->
+
+<section class="pae-group reveal" id="grupo2">
+
+
+<div class="group-header">
+
+<div class="group-icon">
+<i class="fa-solid fa-users"></i>
+</div>
+
+
+<div class="group-info">
+
+<h2>
+Grupo 2
+</h2>
+
+<p>
+    Pae sociologia
+</p>
+</div>
+<span class="group-count">
+6 documentos
+</span>
+<button class="btn-toggle-pae">
+        Ver PAE
+        <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="carousel-buttons">
+    <button class="carousel-prev">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <button class="carousel-next">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+</div>
+</div>
+
+<div class="cards-grid pae-content">
+
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 01
+</span>
+</div>
+<h3>
+La sociologia, redes de interdependencia
+</h3>
+<p class="doc-card__description">
+Comprende cómo las personas se relacionan, dependen unas de otras y construyen la sociedad a través de redes de interacción.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 2
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://www.youtube.com/watch?v=YgWHW4ElrJw"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 02
+</span>
+</div>
+<h3>
+El amor y la sociología
+</h3>
+<p class="doc-card__description">
+Descubre cómo la sociología explica el amor, las relaciones de pareja y la influencia de la cultura y la sociedad en nuestros sentimientos.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 2
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://www.youtube.com/watch?v=YgWHW4ElrJw"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 03
+</span>
+</div>
+<h3>
+Positivismo y Darwinismo
+</h3>
+<p class="doc-card__description">
+Explora cómo el positivismo impulsó el conocimiento científico y cómo el darwinismo revolucionó la comprensión de la evolución de las especies.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 2
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://www.youtube.com/shorts/iJtqsyIMBdY"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 04
+</span>
+</div>
+<h3>
+Documental Sospechosos
+</h3>
+<p class="doc-card__description">
+Documental que reflexiona sobre la discriminación racial y los prejuicios en la ciudad de Quito.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 2
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://www.youtube.com/shorts/1k2Gyu0iUs4"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 05
+</span>
+</div>
+<h3>
+Pueblos en aislamiento voluntario
+</h3>
+<p class="doc-card__description">
+Aprende quiénes son estos pueblos indígenas, por qué eligen mantenerse aislados y la importancia de proteger sus derechos y su territorio.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 2
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://www.youtube.com/shorts/IcA_UiH0Rkk"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 06
+</span>
+</div>
+<h3>
+Historia de los derechos humanos y Enfoque de los derechos y democracia participativa.
+</h3>
+<p class="doc-card__description">
+    Descubre la evolución de los derechos humanos y promueve la participación ciudadana para garantizar el respeto de los derechos en una democracia participativa.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 2
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/1VBdhHnXBGodYQ96AodZ93FQQLKpClG7s/view"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver pdf
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+</div>
+</section>
+<!-- ========================= -->
+<!-- GRUPO 3 -->
+<!-- ========================= -->
+
+<section class="pae-group reveal" id="grupo3">
+<div class="group-header">
+<div class="group-icon">
+<i class="fa-solid fa-users"></i>
+</div>
+<div class="group-info">
+<h2>
+Grupo 3
+</h2>
+<p>
+Pae sociologia
+</p>
+</div>
+<span class="group-count">
+6 documentos
+</span>
+<button class="btn-toggle-pae">
+        Ver PAE
+        <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="carousel-buttons">
+    <button class="carousel-prev">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <button class="carousel-next">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+</div>
+</div>
+<div class="cards-grid pae-content">
+<!-- PAE 03 -->
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 01
+</span>
+</div>
+<h3>
+La sociologia, redes de interdependencia
+</h3>
+<p class="doc-card__description">
+Comprende cómo las personas se relacionan, dependen unas de otras y construyen la sociedad a través de redes de interacción.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 3
+</span>
+</div>
+<div class="doc-card__actions">
+
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/1xGp6AsBcQmSbVSSNwQjKmXFVBwOD-PWo/view?t=10.878"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+
+<!-- PAE 06 -->
+
+<article class="doc-card searchable-item">
+
+<div class="doc-card__top">
+
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+
+<span class="doc-card__badge">
+PAE 02
+</span>
+</div>
+<h3>
+El amor y la sociología
+</h3>
+<p class="doc-card__description">
+ Descubre cómo la sociología explica el amor, las relaciones de pareja y la influencia de la cultura y la sociedad en nuestros sentimientos.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 3
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/10x50Q25n6xXXV8H606rLEMgVJHd8ZchH/view"
+target="_blank">
+
+<i class="fa-solid fa-file-pdf"></i>
+Ver video
+
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 03
+</span>
+</div>
+<h3>
+Positivismo y Darwinismo
+</h3>
+<p class="doc-card__description">
+Explora cómo el positivismo impulsó el conocimiento científico y cómo el darwinismo revolucionó la comprensión de la evolución de las especies.
+</p>
+<div class="doc-card__meta">
+    <span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 3
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/1JLc80We4C7pPLHrpbw4dE2PoJkLoR1Mb/view"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 04
+</span>
+</div>
+<h3>
+Documental Sospechosos
+</h3>
+<p class="doc-card__description">
+Documental que reflexiona sobre la discriminación racial y los prejuicios en la ciudad de Quito.                 
+</p>
+<div class="doc-card__meta">
+    <span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 3
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/1qgsSTJoEP23pzgx3zd2Cskc3bbZ6NfnB/view"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 05
+</span>
+</div>
+<h3>
+Pueblos en aislamiento voluntario
+</h3>
+<p class="doc-card__description">
+Aprende quiénes son estos pueblos indígenas, por qué eligen mantenerse aislados y la importancia de proteger sus derechos y su territorio.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 3
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/1zcrBJzsY8bE7-dNWwEAxhndXnrnDcATF/view"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+
+
+<span class="doc-card__badge">
+PAE 06
+</span>
+</div>
+<h3>
+Historia de los derechos humanos y Enfoque de los derechos y democracia participativa.
+</h3>
+<p class="doc-card__description">
+Descubre la evolución de los derechos humanos y promueve la participación ciudadana para garantizar el respeto de los derechos en una democracia participativa.            
+</p>
+<div class="doc-card__meta">
+    <span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 3
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/1uSTMemHovuipMlssnLoM8NXKQPoG4H8f/view?usp=drive_open"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver pdf
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- GRUPO 4 -->
+<!-- ========================= -->
+
+<section class="pae-group reveal" id="grupo4">
+
+    <div class="group-header">
+
+        <div class="group-icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="group-info">
+            <h2>Grupo 4</h2>
+            <p>Pae sociologia</p>
+        </div>
+        <span class="group-count">
+            6 documentos
+        </span>
+        <button class="btn-toggle-pae">
+        Ver PAE
+        <i class="fa-solid fa-chevron-down"></i>
+    </button>
+    <div class="carousel-buttons">
+    <button class="carousel-prev">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <button class="carousel-next">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+</div>
+
+    </div>
+
+
+    <div class=" cards-grid pae-content">
+
+
+        <article class="doc-card searchable-item">
+
+            <div class="doc-card__top">
+                <div class="doc-card__icon">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+                <span class="doc-card__badge">
+                    PAE 01
+                </span>
+            </div>
+            <h3>La sociologia, redes de interdependencia</h3>
+            <p class="doc-card__description">
+                Comprende cómo las personas se relacionan, dependen unas de otras y construyen la sociedad a través de redes de interacción.
+            </p>
+            <div class="doc-card__meta">
+                
+                <span>
+                    <i class="fa-solid fa-user-group"></i>
+                    Grupo 4
+                </span>
+            </div>
+            <div class="doc-card__actions">
+                <a class="btn btn-red btn-sm"
+                   href="https://drive.google.com/file/d/1sDFjGC-bz4qRUkj0py54CDn7wtGDBDCy/view?t=14.59"
+                   target="_blank">
+
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Ver Video
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </article>
+        <article class="doc-card searchable-item">
+
+            <div class="doc-card__top">
+
+                <div class="doc-card__icon">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+
+                <span class="doc-card__badge">
+                    PAE 02
+                </span>
+            </div>
+            <h3>El amor y la sociología</h3>
+
+            <p class="doc-card__description">
+               Descubre cómo la sociología explica el amor, las relaciones de pareja y la influencia de la cultura y la sociedad en nuestros sentimientos.
+            </p>
+            <div class="doc-card__meta">
+               
+                <span>
+                    <i class="fa-solid fa-user-group"></i>
+                    Grupo 4
+                </span>
+            </div>
+            <div class="doc-card__actions">
+                <a class="btn btn-red btn-sm"
+                   href="https://drive.google.com/file/d/1nWu_psId5WjAFagh1dOpRNKeR1NWdda8/view?t=6.173"
+                   target="_blank">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    Ver Video
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </article>
+        <article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 03
+</span>
+</div>
+<h3>
+Positivismo y Darwinismo
+</h3>
+<p class="doc-card__description">
+Explora cómo el positivismo impulsó el conocimiento científico y cómo el darwinismo revolucionó la comprensión de la evolución de las especies.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 4
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/12mHQgRjlGNAJbp2bI8zzxbJi51TmPlUI/view"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 4
+</span>
+</div>
+<h3>
+Documental Sospechosos
+</h3>
+<p class="doc-card__description">
+ Documental que reflexiona sobre la discriminación racial y los prejuicios en la ciudad de Quito.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 4
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/1r8Lq_HAT7V5oKEd9f3znHYHlbhvq0LsR/view?t=1.255"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 5
+</span>
+</div>
+<h3>
+Pueblos en aislamiento voluntario
+</h3>
+<p class="doc-card__description">
+ Aprende quiénes son estos pueblos indígenas, por qué eligen mantenerse aislados y la importancia de proteger sus derechos y su territorio.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 4
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/1EwQCqBG4BQLRtDLMOgjWtDNL6toQaq3c/view?t=0.393"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver Video
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+<article class="doc-card searchable-item">
+<div class="doc-card__top">
+<div class="doc-card__icon">
+<i class="fa-solid fa-file-medical"></i>
+</div>
+<span class="doc-card__badge">
+PAE 6
+</span>
+</div>
+<h3>
+Historia de los derechos humanos y Enfoque de los derechos y democracia participativa.
+</h3>
+<p class="doc-card__description">
+ Descubre la evolución de los derechos humanos y promueve la participación ciudadana para garantizar el respeto de los derechos en una democracia participativa.
+</p>
+<div class="doc-card__meta">
+<span>
+<i class="fa-solid fa-user-group"></i>
+Grupo 4
+</span>
+</div>
+<div class="doc-card__actions">
+<a class="btn btn-red btn-sm"
+href="https://drive.google.com/file/d/14krm1cjwjpDapGyTdiL8hp2n6KCAViX3/view"
+target="_blank">
+<i class="fa-solid fa-file-pdf"></i>
+Ver pdf
+<i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</article>
+
+    </div>
+
+</section>
+   
+      </main>
+
+    <!-- ========================= -->
+    <!-- FOOTER -->
+    <!-- ========================= -->
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+
+        <div>
+          <div class="footer-brand">
+            <div class="sidebar__logo">
+              <img src="ucelogo.png" alt="Emblema institucional">
+            </div>
+            <strong>Universidad Central del Ecuador</strong>
+          </div>
+          <p>Facultad de Ciencias Médicas</p>
+          <p>Carrera de Enfermería</p>
+          <p>Cátedra de Sociología</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@f.cienciasmedicas_uce3359" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Sitio web" title="Sitio web"><i class="fa-solid fa-globe"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Enlaces rápidos</h4>
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../pages/portafolios.html">Portafolios Grupales</a></li>
+            <li><a href="../pages/descargas.html">Descargas</a></li>
+            <li><a href="../pages/syllabus.html">Syllabus</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contacto académico</h4>
+          <ul>
+            <li><i class="fa-solid fa-user"></i> Docente: Jeaneth García</li>
+            <li><i class="fa-solid fa-location-dot"></i> Quito, Ecuador</li>
+            <li><i class="fa-solid fa-envelope"></i> sociologia.enfermeria@uce.edu.ec</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="site-footer__bottom">
+        &copy; <span id="currentYear"></span> Universidad Central del Ecuador · Facultad de Ciencias Médicas · Carrera de Enfermería · Todos los derechos reservados.
+      </div>
+    </footer>
+
+    <!-- Botón volver arriba -->
+    <button class="back-to-top" aria-label="Volver arriba">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- SCRIPTS -->
+  <!-- ========================= -->
+  <script src="../js/menu.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/script.js"></script>
+  <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
+</body>
+</html>
